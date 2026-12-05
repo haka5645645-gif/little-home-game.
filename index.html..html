@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Home — Những ngày chung nhà</title>
+<style>
+:root{--ink:#493e57;--muted:#887d91;--pink:#f4b9c8;--lilac:#c9b7ed;--cream:#fffaf2;--line:#eadfeb;--green:#b9d9c3}
+*{box-sizing:border-box}body{margin:0;background:#f7f0f5;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:10px 14px;background:#eee5f5;color:var(--ink);font-weight:700}button.primary{background:#9b80cb;color:white}button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1250px;margin:auto;padding:18px}.brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.brand h1{margin:0;color:#9276c2;font-size:27px}.tag{font-size:12px;color:var(--muted);letter-spacing:2px}
+.panel{background:#fffdfb;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 5px 18px #765b7810}.grid{display:grid;gap:14px}.setupgrid{grid-template-columns:1fr 1.3fr}.gamegrid{grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr)}.field{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;background:#fffaff;color:var(--ink)}label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:6px 0}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px}.housechoices,.twocol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.house{background:#fff8fc;border:2px solid var(--line);padding:12px;text-align:left}.house.active{border-color:#b69adf;background:#f7f0ff}.house b{display:block;font-size:13px}.house span{font-size:28px;display:block;margin-bottom:5px}.memberform{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fffbff}.memberformhead{display:flex;justify-content:space-between;align-items:center}.memberfields{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.actions{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}
+#world{width:100%;height:auto;display:block;border-radius:17px;background:#f8e9e9;border:1px solid #ead7e1;touch-action:manipulation}
+.worldbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.statrow{display:flex;gap:7px;flex-wrap:wrap}.chip{background:#f5edf7;padding:6px 10px;border-radius:30px;font-size:12px}.tabs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.tabs button{font-size:12px;padding:8px 11px}.tabs button.active{background:#9b80cb;color:white}.resident{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:13px;margin:7px 0;background:#fffaff}.face{font-size:30px}.bar{height:7px;background:#eee6ef;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#c49be1}.log{padding:9px 10px;background:#fbf5fb;border-left:3px solid #c7a8e7;border-radius:0 10px 10px 0;margin:7px 0;font-size:13px}.log.love{border-color:#ee9eb9}.relationship{padding:10px;background:#fff8fb;border:1px solid var(--line);border-radius:12px;margin:7px 0}.relationship strong{font-size:13px}.small{font-size:11px;color:var(--muted)}.modal{position:fixed;inset:0;background:#382b4380;display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}.modalbox{max-width:430px;width:100%;background:#fffdfb;border-radius:20px;padding:20px;box-shadow:0 20px 60px #24132a44}.bubble{background:#fff;border:1px solid #eadfeb;border-radius:13px;padding:10px;margin:6px 0;font-size:13px}
+@media(max-width:800px){.setupgrid,.gamegrid{grid-template-columns:1fr}.wrap{padding:10px}.housechoices{grid-template-columns:1fr 1fr 1fr}.brand h1{font-size:22px}}
+@media(max-width:450px){.memberfields{grid-template-columns:1fr 1fr}.housechoices{grid-template-columns:1fr}.worldbar{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="brand"><div><div class="tag">A LITTLE WORLD OF THEIR OWN</div><h1>🏡 Little Home</h1><div class="muted">Những ngày chung nhà · Life simulation</div></div><div style="font-size:34px">🌷</div></header>
+
+<section id="setup">
+ <div class="grid setupgrid">
+  <div class="panel">
+   <h2>🌸 Chọn tổ ấm</h2>
+   <div class="housechoices" id="houseChoices">
+    <button class="house active" data-house="garden"><span>🏡</span><b>Nhà hoa cúc</b><small>Ấm áp, yên bình</small></button>
+    <button class="house" data-house="city"><span>🏢</span><b>Căn hộ trên mây</b><small>Hiện đại, náo nhiệt</small></button>
+    <button class="house" data-house="sea"><span>🏖️</span><b>Nhà ven biển</b><small>Thoáng mát, thơ mộng</small></button>
+   </div>
+   <p class="muted" id="houseDesc">Một ngôi nhà nhỏ có khu vườn đầy hoa, thích hợp cho những ngày bình yên.</p>
+   <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+   <h2>🐾 Thú cưng</h2>
+   <label><input type="checkbox" id="hasPet" checked> Gia đình có thú cưng</label>
+   <div class="twocol"><div><label>Tên</label><input id="petName" class="field" value="Bông"></div><div><label>Loài</label><select id="petType" class="field"><option value="🐱">Mèo 🐱</option><option value="🐶">Chó 🐶</option><option value="🐰">Thỏ 🐰</option><option value="🐹">Hamster 🐹</option></select></div></div>
+  </div>
+  <div class="panel">
+   <div style="display:flex;justify-content:space-between;align-items:center"><h2>🧸 Tạo cư dân</h2><span class="chip" id="memberCount">2 / 5 người</span></div>
+   <div id="memberForms"></div>
+   <div class="actions"><button id="addMember">＋ Thêm nhân vật</button><button class="primary" id="startGame">✨ Dọn vào nhà!</button></div>
+   <p class="muted">Tạo từ 2 đến 5 người. Chọn người họ thích để tăng cơ hội có những khoảnh khắc OTP. Bạn có thể để trống nếu muốn mọi chuyện phát triển tự nhiên.</p>
+   <div id="setupError" style="color:#c45b78;font-size:13px"></div>
+  </div>
+ </div>
+</section>
+
+<section id="game" class="hidden">
+ <div class="worldbar">
+  <div><b id="homeTitle">🏡 Nhà hoa cúc</b><div class="muted" id="dateText">Ngày 1 · 08:00</div></div>
+  <div class="statrow"><span class="chip" id="weather">☀️ Nắng nhẹ</span><span class="chip" id="money">🪙 500</span><span class="chip" id="speedLabel">⏩ 1x</span></div>
+ </div>
+ <div class="grid gamegrid">
+  <div class="panel">
+   <canvas id="world" width="900" height="570" aria-label="Thế giới Little Home"></canvas>
+   <div class="actions" style="margin-top:10px">
+    <button class="primary" id="pauseBtn">⏸ Tạm dừng</button><button id="speedBtn">⏩ Tốc độ 1x</button><button id="nextDay">🌅 Sang ngày mới</button><button id="roomBtn">🚪 Đổi phòng</button>
+   </div>
+   <p class="muted">Mẹo: Chạm hoặc nhấp vào một nhân vật trong nhà để xem thông tin và tương tác với họ.</p>
+  </div>
+  <div class="panel">
+   <div class="tabs"><button class="active" data-tab="people">👨‍👩‍👧 Cư dân</button><button data-tab="relations">💕 Quan hệ</button><button data-tab="diary">📖 Nhật ký</button></div>
+   <div id="peopleTab"></div><div id="relationsTab" class="hidden"></div><div id="diaryTab" class="hidden"></div>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2>💌 Khoảnh khắc trong nhà</h2><span class="muted" id="momentCount">0 sự kiện</span></div>
+  <div id="latestMoment" class="muted">Những câu chuyện của họ sẽ xuất hiện ở đây...</div>
+ </div>
+ <div class="actions" style="margin-top:12px"><button id="saveBtn">💾 Lưu trò chơi</button><button id="loadBtn">📂 Tải bản lưu</button><button id="resetBtn">↩ Về màn hình tạo gia đình</button></div>
+</section>
+</div>
+
+<div id="characterModal" class="modal hidden"><div class="modalbox"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="modalTitle">Nhân vật</h2><button id="closeModal">✕</button></div><div id="modalBody"></div><div class="actions" style="margin-top:12px"><button class="primary" id="talkBtn">💬 Bắt chuyện</button><button id="giftBtn">🎁 Tặng quà (30 xu)</button><button id="closeModal2">Đóng</button></div></div></div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const personality=['Dịu dàng','Hướng ngoại','Trầm tính','Tinh nghịch','Lãng mạn','Tsundere','Hay lo lắng','Lạc quan','Lạnh lùng','Tốt bụng'];
+const jobs=['Học sinh','Sinh viên','Họa sĩ','Đầu bếp','Nhân viên văn phòng','Bác sĩ','Nhiếp ảnh gia','Streamer','Nhà văn','Nội trợ'];
+const habits=['Đọc sách','Nấu ăn','Chơi game','Làm vườn','Ngủ nướng','Nghe nhạc','Tập thể dục','Chăm thú cưng','Vẽ tranh','Uống trà'];
+const faces=['🐰','🐻','🐱','🦊','🐼','🐸','🐣','🐹','🦄','🐨'];
+const houses={garden:{name:'Nhà hoa cúc',icon:'🏡',desc:'Một ngôi nhà nhỏ có khu vườn đầy hoa, thích hợp cho những ngày bình yên.'},city:{name:'Căn hộ trên mây',icon:'🏢',desc:'Một căn hộ sáng sủa giữa thành phố, nhìn ra những ánh đèn lung linh.'},sea:{name:'Nhà ven biển',icon:'🏖️',desc:'Một ngôi nhà gỗ gần biển, nơi tiếng sóng vỗ là bản nhạc mỗi ngày.'}};
+let selectedHouse='garden',people=[],pet=null,day=1,hour=8,minute=0,money=500,weather='Nắng nhẹ',paused=false,speed=1,room=0,events=[],bonds={},selected=null,raf=null,last=0,acc=0,dialogue=[];
+const rand=a=>a[Math.floor(Math.random()*a.length)],clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),pair=(a,b)=>[a,b].sort((x,y)=>x-y).join('_');
+function formHTML(p,i){return `<div class="memberform" data-index="${i}"><div class="memberformhead"><b>${p.face} Thành viên ${i+1}</b><button class="remove" data-index="${i}" ${people.length<=2?'disabled':''}>Xóa</button></div><div class="memberfields"><div><label>Tên nhân vật</label><input class="field name" maxlength="16" value="${p.name}"></div><div><label>Ngoại hình chibi</label><select class="field face">${faces.map(x=>`<option ${x===p.face?'selected':''}>${x}</option>`).join('')}</select></div><div><label>Tính cách</label><select class="field personality">${personality.map(x=>`<option ${x===p.personality?'selected':''}>${x}</option>`).join('')}</select></div><div><label>Công việc</label><select class="field job">${jobs.map(x=>`<option ${x===p.job?'selected':''}>${x}</option>`).join('')}</select></div><div><label>Thói quen</label><select class="field habit">${habits.map(x=>`<option ${x===p.habit?'selected':''}>${x}</option>`).join('')}</select></div><div><label>Người mình thích</label><select class="field crush"><option value="">Để tự nhiên</option>${people.filter(x=>x.id!==p.id).map(x=>`<option value="${x.id}" ${String(p.crush)===String(x.id)?'selected':''}>${x.name}</option>`).join('')}</select></div></div></div>`}
+function drawForms(){ $('memberCount').textContent=people.length+' / 5 người';$('memberForms').innerHTML=people.map(formHTML).join('');$('memberForms').querySelectorAll('.memberform').forEach((el,i)=>{['name','face','personality','job','habit','crush'].forEach(k=>el.querySelector('.'+k).addEventListener('change',e=>{let v=e.target.value;people[i][k]=k==='crush'?(v?Number(v):null):v;if(k==='name')drawForms();}));});$('memberForms').querySelectorAll('.remove').forEach(b=>b.onclick=()=>{people.splice(+b.dataset.index,1);drawForms()});}
+function newPerson(i){return{id:i+1,name:['Mochi','Yuki','Milo','Luna','Nana'][i],face:faces[i],personality:personality[i],job:jobs[i],habit:habits[i],crush:null,x:170+i*120,y:300,tx:170+i*120,ty:300,energy:85,happiness:75,mood:'Vui vẻ',activity:'Đang ở nhà',state:'idle',timer:0};}
+people=[newPerson(0),newPerson(1)];drawForms();
+$('houseChoices').onclick=e=>{let b=e.target.closest('[data-house]');if(!b)return;selectedHouse=b.dataset.house;document.querySelectorAll('.house').forEach(x=>x.classList.toggle('active',x===b));$('houseDesc').textContent=houses[selectedHouse].desc};
+$('addMember').onclick=()=>{if(people.length>=5)return;people.push(newPerson(people.length));drawForms()};
+$('startGame').onclick=()=>{let names=people.map(p=>p.name.trim().toLowerCase());if(people.some(p=>!p.name.trim())||new Set(names).size!==names.length){$('setupError').textContent='Hãy nhập tên riêng biệt cho tất cả nhân vật nhé.';return}if(people.length<2){$('setupError').textContent='Cần ít nhất 2 cư dân để bắt đầu.';return}
+people.forEach((p,i)=>{p.id=i+1;p.x=180+i*120;p.y=330;p.tx=p.x;p.ty=p.y;p.activity='Đang khám phá ngôi nhà';p.energy=85;p.happiness=75});pet=$('hasPet').checked?{name:$('petName').value||'Bông',face:$('petType').value,x:420,y:420,tx:420,ty:420}:null;day=1;hour=8;minute=0;money=500;events=[];bonds={};people.forEach((a,i)=>people.slice(i+1).forEach(b=>bonds[pair(a.id,b.id)]=25));$('setup').classList.add('hidden');$('game').classList.remove('hidden');addEvent('🌷 Cả nhà đã chuyển đến '+houses[selectedHouse].name+'. Một chương mới bắt đầu!');startLoop();renderAll();};
+function addEvent(text,type='daily'){events.unshift({text,type,day,time:clock()});if(events.length>100)events.pop();$('momentCount').textContent=events.length+' sự kiện';$('latestMoment').textContent=text;renderDiary();}
+function clock(){return String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0')}
+function addBond(a,b,n){let k=pair(a.id,b.id);bonds[k]=clamp((bonds[k]??20)+n,0,100)}
+function bond(a,b){return bonds[pair(a.id,b.id)]??20}
+function moveTo(p){let spots=room===0?[[190,325],[350,320],[510,330],[690,320],[420,420]]:[[190,300],[350,290],[520,300],[700,300],[430,420]];let s=rand(spots);p.tx=s[0]+(Math.random()*40-20);p.ty=s[1]+(Math.random()*20-10)}
+function activityEvent(){
+ let a=rand(people),others=people.filter(p=>p.id!==a.id),b=rand(others),crush=a.crush===b.id||b.crush===a.id;
+ let options=[
+  ()=>{a.activity='Đang trò chuyện với '+b.name;b.activity='Đang trò chuyện với '+a.name;addBond(a,b,2);return{t:`💬 ${a.name} và ${b.name} ngồi trò chuyện bên nhau.`,k:'daily'}},
+  ()=>{a.activity='Đang chia sẻ đồ ăn với '+b.name;addBond(a,b,crush?8:4);return{t:`🍰 ${a.name} đã để dành phần bánh ngon nhất cho ${b.name}.`,k:'love'}},
+  ()=>{a.activity='Đang đọc sách';a.energy=clamp(a.energy+5,0,100);return{t:`📚 ${a.name} tìm một góc yên tĩnh để đọc sách.`,k:'daily'}},
+  ()=>{a.activity='Đang làm '+a.habit.toLowerCase();return{t:`🌿 ${a.name} dành thời gian ${a.habit.toLowerCase()}.`,k:'daily'}},
+  ()=>{a.activity='Đang giúp '+b.name;addBond(a,b,crush?7:3);return{t:`🫶 ${a.name} chủ động giúp ${b.name} một tay.`,k:'love'}},
+  ()=>{a.activity='Đang trêu '+b.name;addBond(a,b,a.personality==='Tsundere'?2:1);return{t:`🙈 ${a.name} trêu ${b.name}, khiến cả hai bật cười.`,k:'love'}},
+  ()=>{a.activity='Hơi giận dỗi';addBond(a,b,-3);return{t:`🌧️ ${a.name} và ${b.name} có chút hiểu lầm nhỏ.`,k:'daily'}},
+  ()=>{a.activity='Đang nấu ăn';return{t:`🍳 ${a.name} chuẩn bị một bữa ăn cho cả nhà.`,k:'daily'}}
+ ];
+ let result=rand(options)();moveTo(a);if(Math.random()>.4)moveTo(b);addEvent(result.t,result.k);
+ if(crush&&result.k==='love'&&bond(a,b)>45){addEvent(`💗 Có điều gì đó thật đặc biệt giữa ${a.name} và ${b.name}...`,'love')}
+}
+function tick(dt){if(paused)return;acc+=dt*speed;while(acc>=1){acc-=1;minute+=10;if(minute>=60){minute=0;hour++;}if(hour>=24){hour=0;day++;newDay();}if(Math.random()<.13)activityEvent();people.forEach(p=>{p.energy=clamp(p.energy-(hour>=22?-.5:.035),0,100);if(hour>=22){p.activity='Đang chuẩn bị đi ngủ';p.energy=clamp(p.energy+.08,0,100)}p.x+=(p.tx-p.x)*.035;p.y+=(p.ty-p.y)*.035;});if(pet){pet.x+=(pet.tx-pet.x)*.025;pet.y+=(pet.ty-pet.y)*.025;if(Math.random()<.03){pet.tx=150+Math.random()*600;pet.ty=290+Math.random()*140;}}} }
+function newDay(){weather=rand(['Nắng nhẹ ☀️','Mưa phùn 🌧️','Nhiều mây ☁️','Gió mát 🌿']);people.forEach(p=>{p.energy=clamp(p.energy+45,0,100);p.happiness=clamp(p.happiness+rand([2,3,5,-2]),0,100);p.activity=hour<8?'Đang ngủ':'Đang bắt đầu ngày mới';});money+=people.filter(p=>p.job!=='Học sinh'&&p.job!=='Sinh viên'&&p.job!=='Nội trợ').length*35;addEvent(`☀️ Ngày ${day} bắt đầu. ${weather}. Cả nhà có thêm ${people.filter(p=>!['Học sinh','Sinh viên','Nội trợ'].includes(p.job)).length*35} xu từ công việc.`);if(pet)addEvent(`🐾 ${pet.name} chạy quanh phòng gọi mọi người thức dậy.`)}
+function drawRoom(){let c=$('world'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let bg=selectedHouse==='sea'?'#dff1ef':selectedHouse==='city'?'#e8e3f5':'#f7e9e4';ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ // walls and floor
+ ctx.fillStyle=selectedHouse==='city'?'#d9cbe9':'#f5d8dc';ctx.fillRect(0,0,w,350);ctx.fillStyle='#d8bcae';ctx.fillRect(0,350,w,220);
+ ctx.fillStyle='#fff4e9';ctx.fillRect(0,337,w,16);
+ // window
+ ctx.fillStyle='#fff9ed';ctx.fillRect(55,55,190,145);ctx.fillStyle=selectedHouse==='sea'?'#91d4d4':'#b8ddec';ctx.fillRect(64,64,172,127);ctx.strokeStyle='#fff';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(150,64);ctx.lineTo(150,191);ctx.moveTo(64,128);ctx.lineTo(236,128);ctx.stroke();
+ // rug
+ ctx.fillStyle='#edb8c9';ctx.beginPath();ctx.ellipse(445,440,230,72,0,0,Math.PI*2);ctx.fill();
+ // room furniture
+ if(room===0){
+  ctx.fillStyle='#ad8b83';ctx.fillRect(570,260,235,90);ctx.fillStyle='#f1c6d2';ctx.fillRect(580,270,215,65);ctx.fillStyle='#fff4e8';ctx.fillRect(595,275,48,25);ctx.fillRect(730,275,48,25);
+  ctx.fillStyle='#9c7b68';ctx.fillRect(85,275,125,65);ctx.fillStyle='#f0c2a9';ctx.fillRect(94,260,107,45);ctx.fillStyle='#8e6c59';ctx.fillRect(125,340,12,30);ctx.fillRect(165,340,12,30);
+  ctx.fillStyle='#b68c68';ctx.fillRect(330,260,105,60);ctx.fillStyle='#d8a9a0';ctx.fillRect(340,245,85,30);
+  ctx.fillStyle='#6f9d78';ctx.beginPath();ctx.arc(820,245,28,0,7);ctx.fill();ctx.fillRect(812,270,16,55);
+ }else{
+  ctx.fillStyle='#a98a83';ctx.fillRect(110,270,190,90);ctx.fillStyle='#f3c6d2';ctx.fillRect(120,260,170,70);ctx.fillStyle='#fff0e6';ctx.fillRect(130,268,55,38);ctx.fillRect(210,268,55,38);
+  ctx.fillStyle='#a77c63';ctx.fillRect(590,275,155,55);ctx.fillStyle='#eac7a7';ctx.fillRect(600,263,135,25);
+  ctx.fillStyle='#83a981';ctx.beginPath();ctx.arc(820,260,35,0,7);ctx.fill();ctx.fillRect(813,280,14,50);
+ }
+ // door
+ ctx.fillStyle='#98745f';ctx.fillRect(825,150,55,190);ctx.fillStyle='#f4d69a';ctx.beginPath();ctx.arc(866,250,5,0,7);ctx.fill();
+ // time overlay
+ ctx.fillStyle='#66586e';ctx.font='bold 20px system-ui';ctx.fillText(room===0?'PHÒNG KHÁCH':'PHÒNG NGỦ',25,30);
+ people.forEach(p=>drawPerson(ctx,p));if(pet){ctx.font='30px system-ui';ctx.fillText(pet.face,pet.x,pet.y+5);}
+}
+function drawPerson(ctx,p){let x=p.x,y=p.y;ctx.save();ctx.translate(x,y);ctx.fillStyle='#7a6074';ctx.globalAlpha=.15;ctx.beginPath();ctx.ellipse(0,14,22,7,0,0,7);ctx.fill();ctx.globalAlpha=1;
+ ctx.fillStyle=['#edb6c5','#b9a6df','#a8d2c3','#f0ce98','#b6cde7'][p.id%5];ctx.beginPath();ctx.roundRect(-15,-2,30,30,10);ctx.fill();
+ ctx.fillStyle='#ffdfc9';ctx.beginPath();ctx.arc(0,-17,19,0,7);ctx.fill();
+ ctx.fillStyle='#554653';ctx.beginPath();ctx.arc(-7,-20,2.5,0,7);ctx.arc(7,-20,2.5,0,7);ctx.fill();ctx.strokeStyle='#b96d7b';ctx.lineWidth=1.7;ctx.beginPath();ctx.arc(0,-13,4,0,Math.PI);ctx.stroke();
+ ctx.font='22px system-ui';ctx.textAlign='center';ctx.fillText(p.face,x===0?0:0,-12);
+ ctx.fillStyle='#594b60';ctx.font='bold 13px system-ui';ctx.fillText(p.name,0,47);
+ if(selected===p.id){ctx.strokeStyle='#a17ad1';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,4,27,42,0,0,7);ctx.stroke();}
+ ctx.restore();}
+function renderAll(){ $('homeTitle').textContent=houses[selectedHouse].icon+' '+houses[selectedHouse].name;$('dateText').textContent=`Ngày ${day} · ${clock()}`;$('weather').textContent=weather;$('money').textContent='🪙 '+money;$('speedLabel').textContent='⏩ '+speed+'x';drawRoom();renderPeople();renderRelations();renderDiary();}
+function renderPeople(){ $('peopleTab').innerHTML=people.map(p=>`<div class="resident" data-id="${p.id}"><div class="face">${p.face}</div><div style="flex:1;min-width:0"><b>${p.name}</b><div class="small">${p.job} · ${p.personality}</div><div class="small">${p.activity}</div><div class="bar"><i style="width:${p.energy}%"></i></div><div class="small">Năng lượng ${Math.round(p.energy)}% · ${p.mood}</div></div><button class="inspect" data-id="${p.id}">Xem</button></div>`).join('');$('peopleTab').querySelectorAll('.inspect').forEach(b=>b.onclick=()=>openCharacter(+b.dataset.id));}
+function renderRelations(){ $('relationsTab').innerHTML=people.flatMap((a,i)=>people.slice(i+1).map(b=>{let v=bond(a,b);return `<div class="relationship"><div style="display:flex;justify-content:space-between"><strong>${a.face} ${a.name} × ${b.face} ${b.name}</strong><b>${Math.round(v)}%</b></div><div class="bar" style="margin:8px 0"><i style="width:${v}%"></i></div><div class="small">${v>=85?'💞 Rất gắn bó':v>=65?'💕 Có rung động':v>=40?'🌷 Đang thân thiết':'🌱 Mới làm quen'}</div></div>`})).join('');}
+function renderDiary(){ $('diaryTab').innerHTML=events.slice(0,30).map(e=>`<div class="log ${e.type}"><div class="small">Ngày ${e.day} · ${e.time}</div>${e.text}</div>`).join('')||'<p class="muted">Chưa có sự kiện nào.</p>';}
+function openCharacter(id){selected=id;let p=people.find(x=>x.id===id);if(!p)return;$('modalTitle').textContent=p.face+' '+p.name;$('modalBody').innerHTML=`<p><b>${p.personality}</b> · ${p.job}</p><p class="muted">Thói quen: ${p.habit}</p><p class="muted">Tâm trạng: ${p.mood} · Năng lượng: ${Math.round(p.energy)}%</p><p>${p.crush?'💗 Người ấy đang để ý: '+(people.find(x=>x.id===p.crush)?.name||''):'🌱 Chưa xác định người trong mộng.'}</p><p class="muted">Hiện tại: ${p.activity}</p>`;$('characterModal').classList.remove('hidden');drawRoom();}
+function closeModal(){$('characterModal').classList.add('hidden');selected=null;drawRoom()}
+$('closeModal').onclick=$('closeModal2').onclick=closeModal;
+$('talkBtn').onclick=()=>{let a=people.find(p=>p.id===selected),b=rand(people.filter(p=>p.id!==selected));if(!a||!b)return;addBond(a,b,5);let lines=[`${a.name}: Hôm nay cậu thế nào?`,` ${b.name}: Ở cạnh mọi người làm mình thấy vui hơn.`,`${a.name}: Lát nữa cùng làm gì đó nhé?`];dialogue=lines;addEvent(`💬 ${a.name} chủ động bắt chuyện với ${b.name}. Mối quan hệ của họ tốt lên.`,'love');renderAll();$('modalBody').innerHTML=lines.map(x=>`<div class="bubble">${x}</div>`).join('')};
+$('giftBtn').onclick=()=>{if(money<30){$('modalBody').insertAdjacentHTML('beforeend','<p style="color:#bd6683">Không đủ xu để mua quà!</p>');return}let a=people.find(p=>p.id===selected),b=rand(people.filter(p=>p.id!==selected));money-=30;addBond(a,b,10);addEvent(`🎁 ${a.name} tặng một món quà nhỏ cho ${b.name}. ${b.name} vô cùng vui!`,'love');renderAll();$('modalBody').insertAdjacentHTML('beforeend',`<div class="bubble">🎀 ${b.name}: Mình thích món quà này lắm. Cảm ơn cậu!</div>`)};
+$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶ Tiếp tục':'⏸ Tạm dừng'};
+$('speedBtn').onclick=()=>{speed=speed===1?2:speed===2?4:1;$('speedBtn').textContent='⏩ Tốc độ '+speed+'x';$('speedLabel').textContent='⏩ '+speed+'x'};
+$('nextDay').onclick=()=>{day++;hour=8;minute=0;newDay();renderAll()};
+$('roomBtn').onclick=()=>{room=1-room;people.forEach((p,i)=>{p.x=160+i*130;p.y=330;p.tx=p.x;p.ty=p.y});renderAll()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['people','relations','diary'].forEach(t=>$(t+'Tab').classList.toggle('hidden',b.dataset.tab!==t))});
+$('world').addEventListener('click',e=>{let rect=$('world').getBoundingClientRect(),x=(e.clientX-rect.left)*900/rect.width,y=(e.clientY-rect.top)*570/rect.height;let p=people.find(p=>Math.hypot(p.x-x,p.y-y)<42);if(p)openCharacter(p.id)});
+$('saveBtn').onclick=()=>{let data={people,pet,day,hour,minute,money,weather,events,bonds,selectedHouse,room};localStorage.setItem('littleHomeSave',JSON.stringify(data));$('saveBtn').textContent='✓ Đã lưu!';setTimeout(()=>$('saveBtn').textContent='💾 Lưu trò chơi',1300)};
+$('loadBtn').onclick=()=>{try{let d=JSON.parse(localStorage.getItem('littleHomeSave'));if(!d)throw 0;Object.assign(window,{ });people=d.people;pet=d.pet;day=d.day;hour=d.hour;minute=d.minute;money=d.money;weather=d.weather;events=d.events;bonds=d.bonds;selectedHouse=d.selectedHouse;room=d.room||0;$('setup').classList.add('hidden');$('game').classList.remove('hidden');renderAll();}catch(e){alert('Chưa tìm thấy bản lưu Little Home trên trình duyệt này.')}};
+$('resetBtn').onclick=()=>{if(confirm('Quay về màn hình tạo gia đình? Hãy lưu trước nếu muốn giữ tiến trình.')){stopLoop();$('game').classList.add('hidden');$('setup').classList.remove('hidden');}};
+function frame(t){if(!last)last=t;let dt=Math.min((t-last)/1000,.1);last=t;tick(dt);if(!$('game').classList.contains('hidden')){drawRoom();$('dateText').textContent=`Ngày ${day} · ${clock()}`;$('money').textContent='🪙 '+money;}raf=requestAnimationFrame(frame)}
+function startLoop(){stopLoop();paused=false;last=0;raf=requestAnimationFrame(frame)}
+function stopLoop(){if(raf)cancelAnimationFrame(raf);raf=null}
+})();
+</script>
+</body>
+</html>
